@@ -50,7 +50,10 @@
   <% if error %><div class="notice error" role="alert"><%= h(error) %></div><% end %>
 
   <header class="turn-header" data-morph-key="turn-header">
-    <div><p class="eyebrow">Year <%= state.year %> · Turn <%= state.turn %></p><h1><%= h(phase_title(state)) %></h1></div>
+    <div>
+      <p class="campaign-time"><span>Year <strong><%= state.year %></strong></span><span>Turn <strong><%= state.turn %></strong></span></p>
+      <h1><%= h(phase_title(state)) %></h1>
+    </div>
     <p><%= h(phase_help(state)) %></p>
   </header>
   <div class="transition-message <%= state.last_roll ? "roll-transition" : "" %>" role="status" data-morph-key="transition">
