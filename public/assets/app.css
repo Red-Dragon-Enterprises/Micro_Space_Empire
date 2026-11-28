@@ -266,14 +266,16 @@ details summary { cursor: pointer; font-weight: 800; display: flex; justify-cont
 }
 
 /* Full-board layout for desktop play: keep the complete game state in one viewport. */
-@media (min-width: 1100px) and (min-height: 750px) {
+@media (min-width: 1100px) and (min-height: 500px) {
+  html:has(.game-shell) { font-size: clamp(.875rem, min(1vw, 2.2vh), 1.25rem); }
   body:has(.game-shell) { overflow: hidden; }
   body.resizing-panels { cursor: col-resize; user-select: none; -webkit-user-select: none; }
   .game-shell {
-    --dashboard-width: 270px; --action-width: 350px;
+    --dashboard-width: clamp(270px, 19.45vw, 350px); --action-width: clamp(350px, 24.45vw, 440px);
+    --reveal-width: clamp(140px, 11.4vw, 205px);
     width: 100%; max-width: none; height: 100dvh; margin: 0; padding: .55rem .75rem;
     display: grid; grid-template-columns: var(--dashboard-width) 12px minmax(0, 1fr) 12px var(--action-width);
-    grid-template-rows: 46px 48px 42px minmax(0, 1fr); gap: .45rem .25rem;
+    grid-template-rows: 2.875rem 3rem 2.625rem minmax(0, 1fr); gap: .45rem .25rem;
     overflow: hidden;
   }
   .game-shell .game-nav {
@@ -314,7 +316,7 @@ details summary { cursor: pointer; font-weight: 800; display: flex; justify-cont
     width: 3px; height: 5rem; background: var(--cyan); box-shadow: 0 0 12px color-mix(in srgb, var(--cyan) 55%, transparent);
   }
   .game-shell .dashboard {
-    grid-column: 1; grid-row: 4; min-width: 0; padding: .7rem; overflow: hidden;
+    grid-column: 1; grid-row: 4; min-width: 0; min-height: 0; padding: .7rem; overflow: auto; scrollbar-width: thin;
   }
   .game-shell .resource-grid { gap: .35rem; }
   .game-shell .resource { min-width: 0; padding: .55rem .48rem; border-radius: .5rem; }
@@ -369,59 +371,18 @@ details summary { cursor: pointer; font-weight: 800; display: flex; justify-cont
   .game-shell .zoom-control button { min-width: 1.7rem; min-height: 1.55rem; padding: .12rem .28rem; font-size: .67rem; }
   .game-shell .zoom-control .zoom-value { min-width: 2.8rem; }
   .game-shell .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--empire-card-size, 150px)), var(--empire-card-size, 150px)));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--empire-card-size, clamp(135px, 10.55vw, 190px))), var(--empire-card-size, clamp(135px, 10.55vw, 190px))));
     align-content: start; justify-content: start; gap: .55rem; height: calc(100% - 1.8rem); overflow: auto; scrollbar-width: thin;
   }
   .game-shell .system-card figcaption { padding: .3rem .1rem 0; font-size: .64rem; line-height: 1.2; }
   .game-shell .system-card figcaption em { font-size: .58rem; }
   .game-shell .reveal-strip {
     grid-column: 3; grid-row: 4; z-index: 4; align-self: start; justify-self: end;
-    width: 160px; margin: 2.45rem .75rem 0 0; padding: .45rem; border-radius: .65rem;
+    width: var(--reveal-width); max-height: calc(100% - 2.45rem); overflow: auto; margin: 2.45rem .75rem 0 0; padding: .45rem; border-radius: .65rem;
     background: var(--popover); border: 1px solid var(--gold); box-shadow: 0 16px 40px #0008;
   }
   .game-shell .reveal-strip .eyebrow { margin: 0 0 .35rem; font-size: .56rem; text-align: center; }
   .game-shell .current-card { width: 100%; }
-  .game-shell.has-reveal .empire-section { padding-right: 174px; }
+  .game-shell.has-reveal .empire-section { padding-right: calc(var(--reveal-width) + 1rem); }
   .game-shell .log-panel { display: none; }
-}
-
-@media (min-width: 1800px) and (min-height: 1000px) {
-  .game-shell {
-    --dashboard-width: 350px; --action-width: 440px;
-    grid-template-rows: 56px 58px 50px minmax(0, 1fr); gap: .55rem .8rem;
-    padding: .7rem .9rem;
-  }
-  .game-shell .brand { width: 2.6rem; height: 2.6rem; font-size: .9rem; }
-  .game-shell .game-nav > div > strong { font-size: 1.05rem; }
-  .game-shell .turn-header .eyebrow { font-size: .75rem; }
-  .game-shell .turn-header h1 { font-size: 1.85rem; }
-  .game-shell .turn-header > p { font-size: .92rem; }
-  .game-shell .transition-message { font-size: .88rem; }
-  .game-shell .dashboard, .game-shell .action-panel { padding: .9rem; }
-  .game-shell .resource { padding: .7rem .6rem; }
-  .game-shell .resource > span { font-size: .68rem; }
-  .game-shell .resource strong { font-size: 1.65rem; }
-  .game-shell .resource em { font-size: .67rem; }
-  .game-shell .deck-row { margin: .9rem 0; }
-  .game-shell .mini-deck { grid-template-columns: 31px 1fr; font-size: .74rem; }
-  .game-shell .mini-deck img { width: 31px; }
-  .game-shell .mini-deck b { font-size: 1.08rem; }
-  .game-shell .tech-panel > summary { font-size: .88rem; }
-  .game-shell .tech-list { gap: .32rem; margin-top: .6rem; }
-  .game-shell .tech { min-height: 34px; padding: .4rem .55rem; font-size: .8rem; }
-  .game-shell .action-panel .eyebrow { font-size: .72rem; }
-  .game-shell .action-panel h2 { font-size: 1.65rem; }
-  .game-shell .action-panel h3 { font-size: .95rem; }
-  .game-shell .action-panel p { font-size: .9rem; }
-  .game-shell .action-panel button { padding: .68rem .8rem; font-size: .88rem; }
-  .game-shell .research-grid button { min-height: 2.75rem; }
-  .game-shell .empire-section { padding: .9rem; }
-  .game-shell .empire-section .section-heading { margin-bottom: .65rem; }
-  .game-shell .empire-section .section-heading h2 { font-size: 1.2rem; }
-  .game-shell .empire-count { font-size: .78rem; }
-  .game-shell .card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--empire-card-size, 190px)), var(--empire-card-size, 190px))); gap: .7rem; }
-  .game-shell .system-card figcaption { font-size: .75rem; }
-  .game-shell .system-card figcaption em { font-size: .68rem; }
-  .game-shell .reveal-strip { width: 205px; margin: 2.9rem .9rem 0 0; }
-  .game-shell.has-reveal .empire-section { padding-right: 220px; }
 }

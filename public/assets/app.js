@@ -56,8 +56,8 @@
     };
 
     const widthFor = (name) => {
-      const width = Number.parseFloat(getComputedStyle(shell).getPropertyValue(settings[name].property));
-      if (Number.isFinite(width)) return width;
+      const panel = shell.querySelector(name === "dashboard" ? ".dashboard" : ".action-panel");
+      if (panel && getComputedStyle(shell).display === "grid" && getComputedStyle(shell.querySelector("[data-panel-resizer]")).display !== "none") return panel.getBoundingClientRect().width;
       return name === "dashboard" ? 270 : 350;
     };
     const constrainedWidth = (name, requested) => {
@@ -149,9 +149,8 @@
 
     const applyZoom = (requested, persist = false) => {
       zoom = levels.includes(requested) ? requested : 100;
-      const largeBoard = window.matchMedia("(min-width: 1800px) and (min-height: 1000px)").matches;
-      const fullBoard = window.matchMedia("(min-width: 1100px) and (min-height: 750px)").matches;
-      const baseSize = largeBoard ? 190 : (fullBoard ? 150 : 160);
+      const fullBoard = window.matchMedia("(min-width: 1100px) and (min-height: 500px)").matches;
+      const baseSize = fullBoard ? Math.max(135, Math.min(190, window.innerWidth * 0.1055)) : 160;
       grid.style.setProperty("--empire-card-size", `${Math.round(baseSize * zoom / 100)}px`);
       shell.querySelectorAll("[data-empire-zoom-value]").forEach((output) => { output.textContent = `${zoom}%`; });
       const index = levels.indexOf(zoom);
